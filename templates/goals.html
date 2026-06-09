@@ -126,12 +126,22 @@
 
         function updateGoalsList() {
             const list = document.getElementById('goals-list');
-            list.innerHTML = goals.map(goal => 
-                `<div class="goal-item">
-                    <strong>${goal.goal}</strong><br>
-                    Timeframe: ${goal.timeframe} | Priority: ${goal.priority}
-                </div>`
-            ).join('');
+            list.textContent = '';
+
+            goals.forEach(goal => {
+                const item = document.createElement('div');
+                item.className = 'goal-item';
+
+                const title = document.createElement('strong');
+                title.textContent = goal.goal;
+                item.appendChild(title);
+                item.appendChild(document.createElement('br'));
+                item.appendChild(
+                    document.createTextNode(`Timeframe: ${goal.timeframe} | Priority: ${goal.priority}`)
+                );
+
+                list.appendChild(item);
+            });
         }
 
         document.getElementById('commitment').addEventListener('change', function(e) {
